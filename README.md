@@ -37,18 +37,22 @@
    - Displays the booted OS live inside the **BooT-Everything** window.
    - Instant controls: **Minimize (`_`)** while keeping the VM alive, **Maximize (`□`)**, **Pop Out / Dock** into a detached window, **Ctrl+Alt+Del**, **Reset**, and **Stop**.
 
-2. **💿 Direct Folder Boot via Virtual DVD (Zero ISO Creation)**
-   - Select any extracted Windows XP / Windows 7-11 / Linux / Rescue folder via **Folder** mode and boot immediately as a **Virtual DVD** without wasting disk space or time building an `.iso` file.
+3. **🌐 Multi-OS Profiles (Windows / Linux / macOS / Android / BSD)**
+   - **`Universal (Win / Linux / macOS / Android)`**: Automatically adapts CPU/ACPI flags for Windows 7–11, Ubuntu/Debian/Kali/Arch/Fedora, FreeBSD, and Rescue ISOs.
+   - **`Android x86 / BlissOS / ChromeOS`**: Enables `virtio-gpu-pci` KMS display, `usb-kbd`, `AC97` audio, and non-Hyper-V CPU for Android-x86, Bliss OS, PrimeOS, and FydeOS.
+   - **`macOS (OpenCore / Intel x64)`**: Provides `Haswell-noTSX` (`GenuineIntel`), `isa-applesmc`, `e1000-82545em`, `ich9-intel-hda`, and UEFI x64 support for OpenCore / Recovery (`.img`/`.dmg`/`.iso`).
+   - **`Linux / BSD Live`**, **`Windows 10 / 11 Boost`**, **`Legacy PC` (DOS / WinXP / Hiren 15)**, and **`Safe Emulation (TCG)`**.
 
-3. **💽 Optional Virtual Hard Disk (`10 GB` – `256 GB`)**
-   - Enable **Attach Virtual Hard Disk** with one click when testing OS installers (Windows XP / 7 / 10 / 11) so Setup detects a target drive using zero-preallocation sparse storage.
+4. **📦 Broad Image & Folder Formats**
+   - Supports **Physical HDD/USB**, **CD/DVD**, **`.iso`**, **`.img`**, **`.qcow2`**, **`.vmdk`**, **`.vhd`/`.vhdx`**, **`.dmg`**, **Floppy (`.ima`/`.vfd`)**, and **Unpacked Folders**.
+   - Folder mode boots both BIOS (`isolinux.bin`, `eltorito.img`, `etfsboot.com`, `grldr`, `SETUPLDR.BIN`) and UEFI (`efisys.bin`, `boot/grub/efi.img`, `efi.img`) as an instant **Virtual DVD** without creating an `.iso` file.
 
-4. **🚀 Unlimited RAM & Hardware Profiles**
+5. **💽 Optional Virtual Hard Disk (`10 GB` – `256 GB`)**
+   - Enable **Attach Virtual Hard Disk** with one click when testing OS installers so Setup detects a target drive using zero-preallocation sparse storage.
+
+6. **🚀 Unlimited RAM & Snapshot Safety**
    - Allocate 2 GB, 4 GB, 8 GB, 16 GB, or up to 64 GB smoothly.
-   - Smart **Auto BIOS / UEFI x64 / UEFI IA32** detection plus dedicated hardware profiles (`Universal`, `Windows Boost`, `Linux / BSD Live`, `Legacy PC`, `Safe Emulation`).
-
-5. **🛡️ Safe Snapshot Protection**
-   - Physical disks and USB drives are mounted with snapshot protection (`snapshot=on`), keeping your real drives safe during boot testing.
+   - Physical disks, USB drives, and disk images are mounted with **Snapshot protection (`snapshot=on`)** so your original media stays untouched.
 
 ---
 
@@ -59,11 +63,15 @@
 تم تطوير البرنامج بالكامل بواسطة **المهندس محمد حسين (ENG. Mohamed Hussein) — مصر**.
 
 ### ✨ أبرز المميزات:
-- **شاشة عرض مدمجة (`BooT Viewer`):** تشغيل النظام داخل نافذة البرنامج مباشرة مع أزرار التكبير والتصغير وفصل الشاشة (`Pop Out`) وإرسال `Ctrl+Alt+Del` وإعادة التشغيل.
-- **إقلاع مباشر من الفولدر بدون إنشاء ملف ISO:** وضع `Folder` يحوّل أي مجلد نظام تشغيل إلى **Virtual DVD** فوراً في الذاكرة دون استهلاك مساحة الهارد.
-- **قرص صلب وهمي اختياري (`Attach Virtual Hard Disk`):** يمكنك تفعيله وتحديد مساحته (`10 GB` إلى `256 GB`) لتجربة تنصيب الويندوز داخل البرنامج.
-- **ذاكرة مفتوحة وكشف تلقائي للـ BIOS / UEFI:** دعم كامل لأنظمة Windows XP / 7 / 10 / 11 وLinux وأسطوانات الصيانة (Hiren's / Strelec / Ventoy) مع حماية الفلاشات والأقراص من التعديل (`Snapshot`).
-- **ملف تنفيذي واحد محمول (Single `.exe`):** لا يحتاج إلى تثبيت أو أي مكتبات خارجية.
+- **تشغيل جميع أنظمة التشغيل (`Windows / Linux / macOS / Android`):**
+  - دعم **ويندوز** (من DOS وXP وحتى Windows 11/Server).
+  - دعم **لينكس وBSD** (Ubuntu، Kali، Debian، Arch، Fedora، Clonezilla، Ventoy، FreeBSD).
+  - بروفايل مخصص لـ **Android x86 / BlissOS / PrimeOS / ChromeOS** مع شاشة `virtio-gpu` وصوت `AC97`.
+  - بروفايل مخصص لـ **macOS Intel x64 (OpenCore / Recovery)** مع `AppleSMC` وكارت شبكة `e1000-82545em`.
+- **دعم واسع لصيغ الصور والأقراص:** الأقراص والفلاشات (`HDD/USB`)، و`CD/DVD`، وصيغ `ISO / IMG / QCOW2 / VMDK / VHD / DMG`، وصور الفلوبي، والمجلدات المفكوكة (`Folder`).
+- **شاشة عرض مدمجة (`BooT Viewer`):** تشغيل النظام داخل نافذة البرنامج مع التصغير والتكبير وفصل الشاشة (`Pop Out`) وإرسال `Ctrl+Alt+Del`.
+- **إقلاع مباشر من الفولدر بدون إنشاء ملف ISO:** وضع `Folder` يحوّل مجلد الويندوز أو اللينكس أو الأندرويد إلى **Virtual DVD** فوراً بدون استهلاك مساحة الهارد.
+- **قرص صلب وهمي اختياري (`Attach Virtual Hard Disk`):** يمكنك تفعيله وتحديد مساحته (`10 GB` إلى `256 GB`) لتجربة التثبيت داخل البرنامج مع حماية كاملة للأقراص الحقيقية (`Snapshot`).
 
 ---
 
