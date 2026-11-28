@@ -1,0 +1,6 @@
+*.exe
+*.img
+*.iso
+release/
+Thumbs.db
+Desktop.ini
